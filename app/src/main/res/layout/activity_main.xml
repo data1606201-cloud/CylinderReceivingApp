@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#F5F5F5">
+
+    <!-- 頂部：磅秤連線與即時重量顯示 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#FFFFFF"
+        android:padding="12dp"
+        android:layout_marginBottom="12dp">
+
+        <Button
+            android:id="@+id/btnConnectScale"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="連線藍牙磅秤"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/tvScaleStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="狀態：未連線"
+            android:textSize="16sp"
+            android:paddingStart="16dp" />
+
+        <TextView
+            android:id="@+id/tvCurrentWeight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0.000"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:textColor="#0066CC" />
+    </LinearLayout>
+
+    <!-- 中間：廠商、固定倉別 L6、重量輸入框與條碼掃描區 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#FFFFFF"
+        android:padding="12dp"
+        android:layout_marginBottom="12dp">
+
+        <Spinner
+            android:id="@+id/spinnerVendor"
+            android:layout_width="135dp"
+            android:layout_height="56dp"
+            android:layout_marginEnd="8dp" />
+
+        <TextView
+            android:id="@+id/tvWarehouse"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:gravity="center"
+            android:text="L6"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:background="#E8EEF5"
+            android:paddingHorizontal="14dp"
+            android:layout_marginEnd="8dp" />
+
+        <!-- 可手動輸入/自動帶入的重量欄位 -->
+        <EditText
+            android:id="@+id/etWeight"
+            android:layout_width="140dp"
+            android:layout_height="56dp"
+            android:hint="重量(kg)"
+            android:text="0.000"
+            android:inputType="numberDecimal"
+            android:gravity="center"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#0066CC"
+            android:background="#F0F7FF"
+            android:layout_marginEnd="8dp"
+            android:singleLine="true"
+            android:imeOptions="actionNext" />
+
+        <EditText
+            android:id="@+id/etBarcode"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:hint="掃描或輸入瓶號後按 Enter..."
+            android:textSize="20sp"
+            android:singleLine="true"
+            android:imeOptions="actionDone" />
+
+        <!-- 編輯模式時才會顯示的取消按鈕 -->
+        <Button
+            android:id="@+id/btnCancelEdit"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:text="取消編輯"
+            android:textSize="16sp"
+            android:backgroundTint="#757575"
+            android:textColor="#FFFFFF"
+            android:layout_marginStart="8dp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- 下方：已刷入清單與匯出按鈕 -->
+    <TextView
+        android:id="@+id/tvCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="已刷入筆數：0 支"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <ListView
+        android:id="@+id/lvRecords"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#FFFFFF"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnExport"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="確認入庫並匯出 TXT 檔"
+        android:textSize="20sp"
+        android:backgroundTint="#2E7D32"
+        android:textColor="#FFFFFF" />
+</LinearLayout>
